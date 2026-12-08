@@ -60,14 +60,22 @@ public class NilaiMhs22 {
 
             double rataTugas = totalTugas / 5.0;
 
+            double na = hitungNilaiAkhir(kuis, uts, uas, rataTugas);
+            String status = tentukanStatus(na);
+
             jumlahMhs++;
 
-           
+            if (status.equals("LULUS")) {
+                jumlahLulus++;
+            } else {
+                jumlahTidakLulus++;
+            }
 
             System.out.println("\n=== HASIL NILAI MAHASISWA ===");
             System.out.println("Nama: " + nama);
             System.out.println("Rata-rata tugas: " + rataTugas);
-            
+            System.out.println("Nilai akhir: " + na);
+            System.out.println("Status: " + status);
 
             sc.nextLine();
 
@@ -84,4 +92,17 @@ public class NilaiMhs22 {
         sc.close();
 
     }
+
+    public static double hitungNilaiAkhir(
+        double kuis, double uts, double uas, double rataTugas) {
+
+        double na = (0.35 * kuis) +
+                    (0.15 * uts) +
+                    (0.30 * uas) +
+                    (0.20 * rataTugas);
+
+        return na;
+    }
+
+    
 }
