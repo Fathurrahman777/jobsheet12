@@ -104,5 +104,11 @@ public class NilaiMhs22 {
         return na;
     }
 
-    
+    public static String tentukanStatus(double na) {
+        if (na > 50) {
+            return "LULUS";
+        } else {
+            return "TIDAK LULUS";
+        }
+    }
 }
